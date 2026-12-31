@@ -2,6 +2,13 @@
 
 Creator: **HHHuang** · License: MIT · Port: `127.0.0.1:8939` · Version: 0.1.0
 
+<!-- hh-flagship-demo-v1 -->
+> **Static hosted demo:** [https://thorughbred78ai-svg.github.io/flagship-demo.html#taiwan-visitor-portal](https://thorughbred78ai-svg.github.io/flagship-demo.html#taiwan-visitor-portal) — screenshot + synthetic sample output, no backend/live data. **Local trial:** `cargo run --release` → http://127.0.0.1:8939
+
+[繁體中文](README.md) | [English](README.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md)
+
+![Screenshot](docs/screenshot.png)
+
 One switchable hub for international visitors to Taiwan: **transport,
 language, emergency, payment, arrival/connectivity, weather, explore** —
 official/operator links, offline phrasebook (zh/en/ja/ko), emergency card,

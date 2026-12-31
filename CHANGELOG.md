@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- docs: flagship strengthening — static hosted demo link, expanded ja/ko/fr/de README summaries, demo guide update (no behaviour change).
 - Visitor GIS map: police/attractions/visitor centers/restaurants/MRT/bus/HSR/TRA/bike & vehicle rental/recommended sights from OpenStreetMap (ODbL) via whitelisted /api/gis/places (+GeoJSON), six-language map UI, no geolocation; fame/foreign-language-service ranking cannot_judge.
 - Full six-language switching (zh-TW/en/ja/ko/fr/de) for interface, catalogue and dynamic results; language selector top-right, persisted, ?lang= supported.
 
