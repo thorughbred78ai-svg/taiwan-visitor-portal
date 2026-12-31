@@ -26,6 +26,7 @@ use std::time::{Duration, Instant};
 
 const SERVICE: &str = "taiwan-visitor-portal";
 mod catalog;
+mod gis;
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 const DEFAULT_PORT: u16 = 8939;
 const INDEX: &str = include_str!("index.html");
@@ -51,7 +52,7 @@ async fn api_info() -> Json<serde_json::Value> {
         "version": VERSION,
         "description_zh": "台灣旅客整合服務平台：交通、翻譯、緊急、支付、入境通訊、天氣警戒一站切換；官方連結、離線常用語、緊急卡、本機行程清單；不蒐集護照或支付資料。",
         "description_en": "Taiwan visitor portal: transport, language, emergency, payment, arrival, weather in one switchable hub; official links, offline phrasebook, emergency card, local itinerary; no passport or payment data collected.",
-        "endpoints": ["/", "/healthz", "/api/health", "/api/info", "/api/catalog?q=", "/api/catalog/{id}", "/api/checklist/{id}", "/api/security", "/api/phrases?q=", "/api/emergency", "/api/currency?amount=&rate="],
+        "endpoints": ["/", "/healthz", "/api/health", "/api/info", "/api/catalog?q=", "/api/catalog/{id}", "/api/checklist/{id}", "/api/security", "/api/phrases?q=", "/api/emergency", "/api/currency?amount=&rate=", "/api/gis/categories", "/api/gis/places?category=&bbox=s,w,n,e"],
         "creator": "HHHuang",
         "license": "MIT",
     }))
@@ -61,7 +62,7 @@ async fn api_info() -> Json<serde_json::Value> {
 async fn security_headers(req: axum::extract::Request, next: axum::middleware::Next) -> axum::response::Response {
     let mut r = next.run(req).await;
     let h = r.headers_mut();
-    h.insert("content-security-policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'".parse().unwrap());
+    h.insert("content-security-policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'".parse().unwrap());
     h.insert("x-content-type-options", "nosniff".parse().unwrap());
     h.insert("x-frame-options", "DENY".parse().unwrap());
     h.insert("referrer-policy", "no-referrer".parse().unwrap());
@@ -131,6 +132,54 @@ async fn currency_h(axum::extract::Query(p): axum::extract::Query<CurrencyQ>) ->
     }
 }
 
+async fn gis_categories_h() -> Json<serde_json::Value> {
+    Json(serde_json::json!({"schema":"tw-visitor-gis-categories/1",
+      "source":"OpenStreetMap via Overpass API (ODbL, attribution required)",
+      "categories": gis::CATEGORIES.iter().map(|c| serde_json::json!({
+        "id":c.id,"label_zh":c.label_zh,"label_en":c.label_en,"icon":c.icon,"note_zh":c.note_zh
+      })).collect::<Vec<_>>(),
+      "cannot_judge":"知名餐飲排名、外語租借服務、推薦程度無權威來源，標 cannot_judge 不假造"}))
+}
+#[derive(serde::Deserialize)]
+struct GisQ { category: Option<String>, bbox: Option<String>, limit: Option<usize>, format: Option<String> }
+async fn gis_places_h(axum::extract::Query(p): axum::extract::Query<GisQ>)
+    -> (axum::http::StatusCode, Json<serde_json::Value>)
+{
+    let cannot = |msg: &str| (axum::http::StatusCode::BAD_REQUEST, Json(serde_json::json!({
+        "schema":"tw-visitor-gis/1","status":"cannot_judge","note":msg,
+        "note_zh":"查無或無法判讀不代表該地沒有此類設施；緊急請撥110/119"})));
+    let Some(cat) = p.category.as_deref().and_then(gis::category) else {
+        return cannot("unknown category; see /api/gis/categories");
+    };
+    let Some(bbox) = p.bbox.as_deref().and_then(gis::parse_bbox) else {
+        return cannot("bbox must be south,west,north,east inside Taiwan, span <= 0.6 deg");
+    };
+    match gis::fetch_places(cat, bbox, p.limit.unwrap_or(100)).await {
+        Ok((places, ts)) => {
+            if p.format.as_deref() == Some("geojson") {
+                let features: Vec<_> = places.iter().map(|pl| serde_json::json!({
+                    "type":"Feature",
+                    "geometry":{"type":"Point","coordinates":[pl.lon, pl.lat]},
+                    "properties": pl})).collect();
+                return (axum::http::StatusCode::OK, Json(serde_json::json!({
+                    "type":"FeatureCollection","features":features,
+                    "attribution":"© OpenStreetMap contributors (ODbL)","osm_timestamp":ts})));
+            }
+            (axum::http::StatusCode::OK, Json(serde_json::json!({
+                "schema":"tw-visitor-gis/1","status":"ok","category":cat.id,
+                "count":places.len(),"places":places,
+                "source":"OpenStreetMap via Overpass API","evidence":"registry",
+                "attribution":"© OpenStreetMap contributors (ODbL)","osm_timestamp":ts,
+                "note_zh":cat.note_zh,
+                "cannot_judge":"圖資可能缺漏或過期；缺漏不代表不存在或安全，營業與班次以官方／業者為準"})))
+        }
+        Err(e) => (axum::http::StatusCode::BAD_GATEWAY, Json(serde_json::json!({
+            "schema":"tw-visitor-gis/1","status":"cannot_judge",
+            "note":format!("upstream unavailable: {e}"),
+            "note_zh":"上游圖資暫無法取得（cannot_judge），不代表該地沒有此類設施"}))),
+    }
+}
+
 fn router(state: Shared) -> Router {
     let activity_state = state.clone();
     Router::new().route("/api/ai/status", axum::routing::get(ai_status_h)).route("/api/ai/start", axum::routing::post(ai_start_h)).route("/api/ai/stop", axum::routing::post(ai_stop_h)).route("/api/evidence", axum::routing::get(evidence_h))
@@ -145,6 +194,8 @@ fn router(state: Shared) -> Router {
         .route("/api/phrases", get(phrases_h))
         .route("/api/emergency", get(emergency_h))
         .route("/api/currency", get(currency_h))
+        .route("/api/gis/categories", get(gis_categories_h))
+        .route("/api/gis/places", get(gis_places_h))
         .layer(axum::middleware::from_fn(
             move |req: axum::extract::Request, next: axum::middleware::Next| {
                 let st = activity_state.clone();

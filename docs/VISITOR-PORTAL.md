@@ -11,3 +11,5 @@ Emergency numbers: 110/119/112/118/165/0800-011-765/1990.
 Currency: user-supplied rate only, never a fabricated live quote.
 Itinerary: browser localStorage only. No passport/payment data, no booking,
 no payment processing. cannot_judge != safe/available/free.
+
+GIS map: see docs/GIS-MAP.md (police/attractions/visitor centers/restaurants/MRT/bus/HSR/TRA/bike & vehicle rental/recommended, OSM ODbL, cannot_judge limits).

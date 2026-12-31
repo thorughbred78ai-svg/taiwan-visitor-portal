@@ -5,11 +5,15 @@ Creator: **HHHuang** · License: MIT · Port: `127.0.0.1:8939` · Version: 0.1.0
 One switchable hub for international visitors to Taiwan: **transport,
 language, emergency, payment, arrival/connectivity, weather, explore** —
 official/operator links, offline phrasebook (zh/en/ja/ko), emergency card,
-currency calculator with a user-supplied rate, and a local-only itinerary.
+currency calculator with a user-supplied rate, a local-only itinerary, and a
+**visitor GIS map** (police, attractions, visitor centers, restaurants,
+MRT/bus/HSR/TRA stations, bike & vehicle rental, recommended sights;
+OpenStreetMap ODbL, see `docs/GIS-MAP.md`).
 
 國際旅客一站切換：交通、翻譯、緊急、支付、入境通訊、天氣警戒、景點住宿；
 官方／業者連結、離線常用語（中英日韓）、緊急卡、匯率計算（使用者匯率）、
-本機行程清單。
+本機行程清單，以及旅客 GIS 圖台（警察局、景點、旅遊服務站、餐飲、
+捷運／公車／高鐵／台鐵站、自行車與汽機車租借、推薦景點；OpenStreetMap ODbL）。
 
 ## Security first / 資安第一
 
@@ -33,6 +37,7 @@ cargo run --release   # http://127.0.0.1:8939
 `GET /api/catalog?q=&category=` · `GET /api/catalog/{id}` (similar) ·
 `GET /api/checklist/{id}` · `GET /api/phrases?q=` · `GET /api/emergency` ·
 `GET /api/currency?amount=&rate=` · `GET /api/security` ·
+`GET /api/gis/categories` · `GET /api/gis/places?category=&bbox=` ·
 `GET /api/ai/status` · `GET /api/evidence` · `GET /api/health`
 
 See `docs/VISITOR-PORTAL.md`, `docs/DEMO.md`, `docs/API.md`, `SKILL.md`,

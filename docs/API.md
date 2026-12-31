@@ -38,4 +38,6 @@ default `600`, `0` disables idle exit. See `examples/curl.sh`.
 - GET /api/catalog/{id} (similar)
 - GET /api/checklist/{id}
 - GET /api/security
+- GET /api/gis/categories
+- GET /api/gis/places?category=&bbox=s,w,n,e&limit=&format=geojson (OpenStreetMap/ODbL; see docs/GIS-MAP.md)
 No POST application endpoint by design.
