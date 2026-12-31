@@ -1,0 +1,14 @@
+name: verify (hh-spec-v3 gate)
+# Manual only: protects free Actions quota; local gate is the default.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: spec + secret scan (audit runs in audit.yml)
+        run: python3 scripts/verify_project.py . --skip-audit --no-wait

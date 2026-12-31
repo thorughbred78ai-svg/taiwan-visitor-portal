@@ -1,0 +1,13 @@
+# release-plz: version + changelog PRs from conventional commits.
+# publish = false: template/derived services ship as GitHub releases,
+# not crates.io, unless a maintainer deliberately enables it per repo.
+[workspace]
+publish = false
+git_release_enable = true
+changelog_update = true
+
+[[package]]
+name = "taiwan-visitor-portal"
+
+[[package]]
+name = "service-core"

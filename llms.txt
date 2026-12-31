@@ -1,0 +1,5 @@
+# taiwan-visitor-portal
+> HHHuang MIT Rust service template implementing hh-spec-v1: Primer+Linear
+> day/night theme, six-language partial i18n, local-AI status card with
+> start/stop gate and 85C/90C guards, evidence labels (cannot_judge != safe),
+> spec-check CI. Canonical spec: taiwan-shared-crates/docs/UNIFIED-SPEC.md

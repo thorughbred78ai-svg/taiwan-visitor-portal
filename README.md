@@ -1,0 +1,44 @@
+# Taiwan Visitor Portal / 台灣旅客整合服務平台
+
+Creator: **HHHuang** · License: MIT · Port: `127.0.0.1:8939` · Version: 0.1.0
+
+One switchable hub for international visitors to Taiwan: **transport,
+language, emergency, payment, arrival/connectivity, weather, explore** —
+official/operator links, offline phrasebook (zh/en/ja/ko), emergency card,
+currency calculator with a user-supplied rate, and a local-only itinerary.
+
+國際旅客一站切換：交通、翻譯、緊急、支付、入境通訊、天氣警戒、景點住宿；
+官方／業者連結、離線常用語（中英日韓）、緊急卡、匯率計算（使用者匯率）、
+本機行程清單。
+
+## Security first / 資安第一
+
+- No passport, credit-card, password or verification-code collection.
+- No booking or payment on your behalf; book/pay only on official/operator sites.
+- No fabricated live exchange rates, schedules or fares; missing data is
+  `cannot_judge`, never "safe" or "free".
+- Emergency: dial **110** (police) / **119** (fire & ambulance) / **112**
+  directly; this portal does not place emergency calls.
+- Binds `127.0.0.1` by default; external deployment requires authentication,
+  TLS and a privacy review. Not an official government service.
+
+## Run / 執行
+
+```sh
+cargo run --release   # http://127.0.0.1:8939
+```
+
+## API
+
+`GET /api/catalog?q=&category=` · `GET /api/catalog/{id}` (similar) ·
+`GET /api/checklist/{id}` · `GET /api/phrases?q=` · `GET /api/emergency` ·
+`GET /api/currency?amount=&rate=` · `GET /api/security` ·
+`GET /api/ai/status` · `GET /api/evidence` · `GET /api/health`
+
+See `docs/VISITOR-PORTAL.md`, `docs/DEMO.md`, `docs/API.md`, `SKILL.md`,
+`mcp/README.md`, `telegram/README.md` (example only, not connected).
+
+Flagship parity: Primer+Linear day/night, six-language partial UI,
+local AI status card (qwen3.5:0.8b, think:false), evidence labels,
+mimalloc, socket activation, hh-spec unified spec. Offline: the local
+service and phrasebook work offline; official sites need connectivity.

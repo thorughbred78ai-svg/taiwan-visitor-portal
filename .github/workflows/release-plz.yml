@@ -1,0 +1,27 @@
+name: Release-plz
+# Opens version/changelog PRs from conventional commits; merging a release
+# PR tags and publishes. Requires repo Settings > Actions > Workflow
+# permissions: "Read and write" + "Allow GitHub Actions to create PRs".
+# crates.io publishing is OFF by default in release-plz.toml (publish = false);
+# enable per-repo only when the crate name is claimed and a token is stored
+# as a GitHub secret (never in the repo).
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  release-plz:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: release-plz-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: MarcoIeni/release-plz-action@v0.5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

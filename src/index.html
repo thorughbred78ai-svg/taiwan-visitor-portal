@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<!-- hh-spec-v1 hh-i18n-v1 hh-ai-v1 (hh-theme-v1 below) -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="title">台灣旅客整合服務平台</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, "Noto Sans TC", sans-serif; margin: 2rem auto; max-width: 44rem; padding: 0 1rem; line-height: 1.6; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  button { cursor: pointer; padding: .3rem .8rem; }
+  code { background: rgba(127,127,127,.18); padding: .1rem .35rem; border-radius: .3rem; }
+  .muted { opacity: .75; font-size: .9em; }
+</style>
+<script>/* hh-theme-v1 pre-paint: stored choice wins, else system preference */
+(function(){try{var t=localStorage.getItem("hhhuang-theme");
+if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
+document.documentElement.dataset.theme=t;}catch(e){
+document.documentElement.dataset.theme=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}})();
+</script>
+<style>/* hh-theme-v1: Primer (GitHub) colour tokens + Linear type/radius/shadow.
+   Shared by geosecure / water-hub / gis-ai / Pages index / service template.
+   Canonical copy + rollout for the other 56: taiwan-shared-crates/docs/UI-THEME.md */
+:root{color-scheme:light;--bg:#f6f8fa;--canvas:#fff;--surface:#fff;--surface2:#eef1f4;--subtle:#f6f8fa;--text:#1f2328;--fg:#1f2328;--muted:#59636e;--border:#d0d7de;--accent:#0969da;--accent-bg:#ddf4ff;--ok:#1a7f37;--warn:#9a6700;--warn-bg:#fff8c5;--radius:12px;--shadow:0 1px 2px rgba(31,35,40,.06),0 8px 24px rgba(31,35,40,.06)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1117;--canvas:#0d1117;--surface:#161b22;--surface2:#1a2029;--subtle:#161b22;--text:#e6edf3;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--accent:#4493f8;--accent-bg:#0c2d6b;--ok:#3fb950;--warn:#d29922;--warn-bg:#2a2110;--shadow:none}
+body{background:var(--bg)!important;color:var(--text)!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC",system-ui,sans-serif;letter-spacing:-.011em;transition:background-color .15s ease,color .15s ease}
+header,.topbar{background:var(--surface)!important;color:var(--text)!important;border-bottom:1px solid var(--border)}
+h1,h2,h3{letter-spacing:-.02em}
+.card,.geo-card,section.panel,.stat,.searchbox{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important;border-radius:var(--radius);box-shadow:var(--shadow)}
+button,select,input,textarea{background:var(--subtle)!important;color:var(--text)!important;border:1px solid var(--border)!important;border-radius:8px}
+button:hover,select:hover{border-color:var(--accent)!important;color:var(--accent)!important}
+button#ask,button#report,.btn.primary{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+#themeToggle{font-weight:600;cursor:pointer;padding:6px 12px;white-space:nowrap}
+.searchbox input{background:transparent!important;border:0!important}
+a{color:var(--accent)}
+code,pre{background:var(--subtle)!important;color:var(--text)!important;border-color:var(--border)!important;border-radius:6px}
+small,.small,.sub,.desc,.repo{color:var(--muted)!important}
+#bar,#ogcbar{background:var(--subtle)!important;color:var(--text)!important;border-color:var(--border)!important}
+.warn{background:var(--warn-bg)!important;color:var(--text)!important}
+.chip,.tag,.geo-links a{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}
+.chip[aria-pressed="true"]{background:var(--text)!important;color:var(--bg)!important}
+.geo-badge,.mod,.badge:not(.live):not(.snapshot):not(.cannot_judge):not(.ok){background:var(--accent-bg)!important;color:var(--accent)!important}
+div[style*="background:#f6f8fa"],div[style*="background:#ecfeff"],div[style*="background:#fff7ed"],div[style*="background:#f0fdf4"],div[style*="background:#fdf2f8"]{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+</style>
+
+<style>/* hh-dark-fix-v2: dark-mode contrast fix. Covers data-theme=dark, .fp-dark, .dark toggles.
+   Additive override only; light mode and layout/operation unchanged. Map tiles/canvas/images untouched. */
+:is(html[data-theme="dark"],html.fp-dark,html.dark){color-scheme:dark;--bg:#0d1117;--canvas:#0d1117;--surface:#161b22;--surface2:#1c2128;--subtle:#161b22;--text:#e6edf3;--fg:#e6edf3;--muted:#9aa7b4;--border:#30363d;--accent:#58a6ff;--accent-bg:#0c2d6b;--c:#161b22;--t:#e6edf3;--m:#9aa7b4;--ln:#30363d;--sf:#161b22;--tx:#e6edf3;--mu:#9aa7b4;--bd:#30363d;--card:#161b22;--panel:#161b22;--background:#0d1117;--foreground:#e6edf3;--primary-bg:#0c2d6b}
+:is(html[data-theme="dark"],html.fp-dark,html.dark) body{background:#0d1117!important;color:#e6edf3!important}
+:is(html[data-theme="dark"],html.fp-dark,html.dark) :is(main,header,footer,nav,aside,article,section,form,fieldset,dialog,details){background-color:#0d1117!important;color:#e6edf3!important;border-color:#30363d!important}
+:is(html[data-theme="dark"],html.fp-dark,html.dark) :is([class*="card"],[class*="panel"],[class*="box"],[class*="container"],[class*="content"],[class*="wrap"],[class*="toolbar"],[class*="sidebar"],[class*="modal"],[class*="dialog"],[class*="sheet"],[class*="drawer"],[class*="menu"],[class*="dropdown"],[class*="popover"],[class*="banner"],[class*="topbar"],[class*="header"],[class*="footer"],[class*="stat"],[class*="kpi"],[class*="item"],[class*="note"],[class*="chat"],[class*="legend"],[class*="tabs"],[class*="search"],[class*="filter"],[class*="result"],[class*="list"],[class*="grid"],[class*="tile"],[class*="widget"],[class*="section"],[class*="block"],[class*="group"],[class*="row"],[class*="col"],[id*="side"],[id*="main"],[id*="app"],[id*="content"],[id*="container"],[id*="sidebar"],[id*="toolbar"]){background-color:#161b22!important;color:#e6edf3!important;border-color:#30363d!important}
+:is(html[data-theme="dark"],html.fp-dark,html.dark) :is(h1,h2,h3,h4,h5,h6,p,li,label,td,th,dt,dd,figcaption,summary,legend){color:#e6edf3!important}
+:is(html[data-theme="dark"],html.fp-dark,html.dark) :is(small,.muted,.sub,.hint,.desc,.meta,.caption){color:#9aa7b4!important}
+:is(html[data-theme="dark"],html.fp-dark,html.dark) a{color:#58a6ff}
+:is(html[data-theme="dark"],html.fp-dark,html.dark) :is(button,select,input,textarea){background-color:#1c2128!important;color:#e6edf3!important;border-color:#30363d!important}
+:is(html[data-theme="dark"],html.fp-dark,html.dark) :is(button:hover,select:hover){border-color:#58a6ff!important;color:#58a6ff!important}
+:is(html[data-theme="dark"],html.fp-dark,html.dark) :is(input,textarea)::placeholder{color:#9aa7b4!important}
+:is(html[data-theme="dark"],html.fp-dark,html.dark) table{background-color:#161b22!important;color:#e6edf3!important;border-color:#30363d!important}
+:is(html[data-theme="dark"],html.fp-dark,html.dark) :is(th,td){background-color:#161b22!important;border-color:#30363d!important}
+:is(html[data-theme="dark"],html.fp-dark,html.dark) tbody tr:nth-child(even) td{background-color:#1c2128!important}
+:is(html[data-theme="dark"],html.fp-dark,html.dark) :is(pre,code){background-color:#1c2128!important;color:#e6edf3!important;border-color:#30363d!important}
+:is(html[data-theme="dark"],html.fp-dark,html.dark) :is(.warn,.warning,.banner,.alert,.note-box,.privacy-alert,[class*="warn"],[class*="alert"]){background-color:#2a2110!important;color:#f0d48a!important;border-color:#6e5a1e!important}
+:is(html[data-theme="dark"],html.fp-dark,html.dark) :is(.leaflet-bar a,.leaflet-control,.maplibregl-ctrl-group button,.maplibregl-popup-content){background-color:#161b22!important;color:#e6edf3!important;border-color:#30363d!important}
+:is(html[data-theme="dark"],html.fp-dark,html.dark) .maplibregl-popup-tip{border-top-color:#161b22!important;border-bottom-color:#161b22!important}
+:is(html[data-theme="dark"],html.fp-dark,html.dark) hr{border-color:#30363d!important}
+</style>
+
+<style>/* hh-dark-fix-v2b: inline pale backgrounds in dark mode (print template / svg charts / iframes excluded) */
+:is(html[data-theme="dark"],html.fp-dark,html.dark) :is(div,span,section,aside,header,footer,nav,main,article):not(#printTemplate)[style*="background:#fff"],:is(html[data-theme="dark"],html.fp-dark,html.dark) :is(div,span,section,aside,header,footer,nav,main,article):not(#printTemplate)[style*="background: #fff"],:is(html[data-theme="dark"],html.fp-dark,html.dark) :is(div,span,section,aside,header,footer,nav,main,article)[style*="background:white"],:is(html[data-theme="dark"],html.fp-dark,html.dark) :is(div,section,aside,main,article)[style*="background:#f"]{background-color:#161b22!important;color:#e6edf3!important;border-color:#30363d!important}
+</style>
+</head>
+<body>
+<header>
+  <h1 data-i18n="title">台灣旅客整合服務平台</h1>
+  <button id="langToggle" type="button">English</button>
+<button id="themeToggle" type="button" aria-label="日間／夜間切換 Theme toggle">夜間 / Dark</button>
+</header>
+<p data-i18n="intro">交通、翻譯、緊急、支付、入境通訊、天氣警戒一站切換；官方連結、離線常用語、緊急卡與本機行程清單。</p>
+<h2 data-i18n="endpoints">端點</h2>
+<ul>
+  <li><code>GET /healthz</code> — <span data-i18n="health">健康檢查</span></li>
+  <li><code>GET /api/info</code> — <span data-i18n="info">服務資訊</span></li>
+</ul>
+<p class="muted" data-i18n="footer">非官方開源工具。Creator: HHHuang · License: MIT</p>
+<script>
+// Bilingual skeleton: every string lives in BOTH dictionaries.
+// Add keys to zh and en together; never ship a string in only one language.
+const I18N = {
+  zh: {
+    title: "台灣旅客整合服務平台",
+    intro: "交通、翻譯、緊急、支付、入境通訊、天氣警戒一站切換；官方連結、離線常用語、緊急卡與本機行程清單。",
+    endpoints: "端點",
+    health: "健康檢查",
+    info: "服務資訊",
+    footer: "非官方開源工具。Creator: HHHuang · License: MIT",
+    toggle: "English"
+  },
+  en: {
+    title: "Taiwan Visitor Portal",
+    intro: "Transport, language, emergency, payment, arrival and weather in one switchable hub; official links, offline phrasebook, emergency card and local itinerary.",
+    endpoints: "Endpoints",
+    health: "Health check",
+    info: "Service info",
+    footer: "Unofficial open-source tool. Creator: HHHuang · License: MIT",
+    toggle: "繁體中文"
+  }
+};
+let lang = localStorage.getItem("lang") || "zh";
+function apply() {
+  document.documentElement.lang = lang === "zh" ? "zh-Hant-TW" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const v = I18N[lang][el.dataset.i18n];
+    if (v) el.textContent = v;
+  });
+  document.getElementById("langToggle").textContent = I18N[lang].toggle;
+  localStorage.setItem("lang", lang);
+}
+document.getElementById("langToggle").addEventListener("click", () => {
+  lang = lang === "zh" ? "en" : "zh";
+  apply();
+});
+apply();
+</script>
+<script>/* hh-theme-v1 toggle: 日間/夜間, persisted in localStorage, follows system until user chooses */
+(function(){var KEY="hhhuang-theme",btn=document.getElementById("themeToggle");if(!btn)return;
+function render(){var dark=document.documentElement.dataset.theme==="dark";
+btn.textContent=dark?"\u2600 \u65e5\u9593 / Light":"\u263e \u591c\u9593 / Dark";
+btn.setAttribute("aria-pressed",dark?"true":"false");
+btn.title=dark?"\u5207\u63db\u70ba\u65e5\u9593\u6a21\u5f0f / Switch to light mode":"\u5207\u63db\u70ba\u591c\u9593\u6a21\u5f0f / Switch to dark mode";}
+btn.addEventListener("click",function(){var next=document.documentElement.dataset.theme==="dark"?"light":"dark";
+document.documentElement.dataset.theme=next;try{localStorage.setItem(KEY,next);}catch(e){}render();});
+try{window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(ev){
+var stored=null;try{stored=localStorage.getItem(KEY);}catch(e){}
+if(stored!=="light"&&stored!=="dark"){document.documentElement.dataset.theme=ev.matches?"dark":"light";render();}});}catch(e){}
+render();})();
+</script>
+
+<section class="card" style="margin:16px;padding:16px" aria-label="Taiwan visitor hub">
+<h1>台灣旅客整合服務平台 / Taiwan Visitor Portal</h1>
+<p><strong>資安第一：</strong>不蒐集護照、信用卡、密碼或驗證碼，不代訂票、不代付款。只整合官方／業者連結、離線常用語、緊急卡與本機行程清單。</p>
+<p class="muted">Security first: no passport/payment data, no booking or payment on your behalf. Schedules, fares and rates are authoritative only on official/operator sites; no match = cannot_judge.</p>
+<nav aria-label="Category switch" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+<button data-cat="" type="button">全部 All</button>
+<button data-cat="交通 Transport" type="button">🚆 交通 Transport</button>
+<button data-cat="語言翻譯 Language" type="button">🗣 翻譯 Language</button>
+<button data-cat="緊急安全 Emergency" type="button">🚨 緊急 Emergency</button>
+<button data-cat="支付金錢 Payment" type="button">💳 支付 Payment</button>
+<button data-cat="入境通訊 Arrival" type="button">🛬 入境通訊 Arrival</button>
+<button data-cat="天氣警戒 Weather" type="button">🌦 天氣 Weather</button>
+<button data-cat="景點住宿 Explore" type="button">🗺 景點住宿 Explore</button>
+</nav>
+<label>關鍵字 Keyword <input id="vpQ" maxlength="100" placeholder="例：高鐵、emergency、easycard、簽證" style="min-width:260px"></label>
+<button id="vpSearch" type="button">搜尋 / Search</button>
+<div id="vpResults" aria-live="polite"></div>
+<h2>🚨 緊急卡 / Emergency card</h2>
+<p style="font-size:1.15em"><a href="tel:110">警察 Police 110</a> · <a href="tel:119">消防救護 Fire/Ambulance 119</a> · <a href="tel:112">112</a> · <a href="tel:118">海巡 118</a> · <a href="tel:165">反詐騙 165</a> · <a href="tel:0800011765">旅遊諮詢 0800-011-765</a> · <a href="tel:1990">外國人諮詢 1990</a></p>
+<p class="muted">本平台不代報案；緊急請直接撥打，說明地點、事件與人數。</p>
+<h2>🗣 離線常用語 / Offline phrasebook（中英日韓）</h2>
+<label>搜尋常用語 <input id="vpPhraseQ" maxlength="100" placeholder="police / 醫生 / food"></label>
+<button id="vpPhraseBtn" type="button">查詢 / Find</button>
+<div id="vpPhrases" aria-live="polite"></div>
+<h2>💱 匯率計算 / Currency calculator</h2>
+<p class="muted">不假造即時匯率：請輸入銀行／ATM 給你的匯率再計算（手續費另計）。</p>
+<label>金額 Amount <input id="vpAmt" type="number" min="0" step="any" value="100"></label>
+<label>匯率 Rate <input id="vpRate" type="number" min="0" step="any" placeholder="例 32.5"></label>
+<button id="vpCalc" type="button">計算 / Calculate</button>
+<span id="vpCalcOut" aria-live="polite"></span>
+<h2>🧳 本機行程清單 / Local itinerary</h2>
+<p class="muted">只存瀏覽器 localStorage；勿記護照號碼、信用卡號或訂票密碼。</p>
+<div id="vpTracker"></div>
+<button id="vpExport" type="button">匯出行程 JSON</button>
+</section>
+<script>
+(function(){
+var res=document.getElementById('vpResults'),q=document.getElementById('vpQ'),cat='';
+function esc(s){return String(s).replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]})}
+function tracker(){try{return JSON.parse(localStorage.getItem('vp-itinerary')||'[]')}catch(e){return[]}}
+function renderTracker(){var a=tracker(),el=document.getElementById('vpTracker');
+ el.innerHTML=a.length?a.map(function(x,i){return '<div>'+esc(x.title)+' · '+esc(x.note||'')+' <button data-del=\"'+i+'\">刪除</button></div>'}).join(''):'尚無行程項目 / No items yet';
+ el.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var a=tracker();a.splice(+b.dataset.del,1);localStorage.setItem('vp-itinerary',JSON.stringify(a));renderTracker()}})}
+function download(name,obj){var b=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function search(){fetch('/api/catalog?q='+encodeURIComponent(q.value.slice(0,100))+'&category='+encodeURIComponent(cat)).then(function(r){return r.json()}).then(function(j){
+ if(!j.items.length){res.innerHTML='<p>查無結果（cannot_judge）：不代表服務不存在，請改關鍵字或至 <a href=\"https://eng.taiwan.net.tw\" target=\"_blank\" rel=\"noopener noreferrer\">觀光署官方網站</a> 查詢。</p>';return}
+ res.innerHTML=j.items.map(function(e){return '<article style=\"border-top:1px solid var(--border);padding:10px 0\"><h3>'+esc(e.title_zh)+' / '+esc(e.title_en)+' <small>'+esc(e.category)+'</small></h3><p>'+esc(e.agency_zh)+'｜'+esc(e.auth_zh)+'</p><p>準備 Prepare：'+e.documents_zh.map(esc).join('、')+'</p><p>'+esc(e.progress_zh)+'</p><a href=\"'+esc(e.official_url)+'\" target=\"_blank\" rel=\"noopener noreferrer\">官方／業者網站 Official site ↗</a> <button data-check=\"'+esc(e.id)+'\">下載清單 Checklist</button> <button data-sim=\"'+esc(e.id)+'\">相似服務 Similar</button> <button data-track=\"'+esc(e.title_zh)+'\">加入行程 Add</button><div id=\"sim-'+esc(e.id)+'\"></div></article>'}).join('');
+ res.querySelectorAll('[data-check]').forEach(function(b){b.onclick=function(){fetch('/api/checklist/'+b.dataset.check).then(function(r){return r.json()}).then(function(o){download('checklist-'+b.dataset.check+'.json',o)})}});
+ res.querySelectorAll('[data-sim]').forEach(function(b){b.onclick=function(){fetch('/api/catalog/'+b.dataset.sim).then(function(r){return r.json()}).then(function(o){document.getElementById('sim-'+b.dataset.sim).textContent='相似 Similar：'+o.similar.map(function(x){return x.title_zh}).join('、')})}});
+ res.querySelectorAll('[data-track]').forEach(function(b){b.onclick=function(){var a=tracker();a.push({title:b.dataset.track,note:new Date().toISOString().slice(0,10)});localStorage.setItem('vp-itinerary',JSON.stringify(a));renderTracker()}});
+}).catch(function(){res.textContent='cannot_judge：本機服務暫無法查詢'})}
+document.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){cat=b.dataset.cat;search()}});
+document.getElementById('vpSearch').onclick=search;
+q.addEventListener('keydown',function(e){if(e.key==='Enter')search()});
+function phrases(){var pq=document.getElementById('vpPhraseQ').value.slice(0,100);
+ fetch('/api/phrases?q='+encodeURIComponent(pq)).then(function(r){return r.json()}).then(function(j){
+  document.getElementById('vpPhrases').innerHTML=j.items.length?j.items.map(function(p){return '<div style=\"padding:6px 0;border-top:1px solid var(--border)\"><strong style=\"font-size:1.2em\">'+esc(p.zh)+'</strong> · '+esc(p.en)+' · '+esc(p.ja)+' · '+esc(p.ko)+'</div>'}).join(''):'查無常用語（cannot_judge）';
+ }).catch(function(){document.getElementById('vpPhrases').textContent='cannot_judge'})}
+document.getElementById('vpPhraseBtn').onclick=phrases;
+document.getElementById('vpCalc').onclick=function(){
+ var a=document.getElementById('vpAmt').value,r=document.getElementById('vpRate').value;
+ fetch('/api/currency?amount='+encodeURIComponent(a)+'&rate='+encodeURIComponent(r)).then(function(x){return x.json()}).then(function(j){
+  document.getElementById('vpCalcOut').textContent=j.status==='cannot_judge'?'cannot_judge：請輸入銀行匯率（不假造即時匯率）':'= '+j.result+'（使用者匯率，非即時報價）';
+ }).catch(function(){document.getElementById('vpCalcOut').textContent='cannot_judge'})};
+document.getElementById('vpExport').onclick=function(){download('taiwan-itinerary.json',tracker())};
+renderTracker();search();phrases();
+})();
+</script>
+<!-- batchC flagship parity: theme toggle + AI status + i18n6 (partial) -->
+<section id="batchc-card" style="margin:16px;padding:14px;border:1px solid var(--border,#8884);border-radius:12px;background:var(--surface,transparent);color:var(--text,inherit)" aria-label="Local AI status and evidence labelling">
+<h2 data-i18n6="title">本機 AI 狀態 / Local AI Status</h2>
+<p data-i18n6="desc">啟停僅切換本服務 AI 閘門，不啟停共用 Ollama；負載/溫度自動降載（≥85°C 降模型、≥90°C 延後推論且不升級雲端）；讀不到負載/溫度為 cannot_judge，不代表閒置或安全。AI 輸出需專家最終判斷。</p>
+<p><button id="bcAiStart" type="button">▶ 啟動 / Start</button>
+<button id="bcAiStop" type="button">■ 停止 / Stop</button>
+<button id="bcAiRefresh" type="button">↻ 狀態 / Status</button>
+<label>🌐 <select id="bcLang" aria-label="Language (partial translation)">
+<option value="zh-TW">繁體中文</option><option value="en">English</option>
+<option value="ja">日本語</option><option value="ko">한국어</option>
+<option value="fr">Français</option><option value="de">Deutsch</option></select></label></p>
+<pre id="bcAiOut" style="white-space:pre-wrap;font-size:13px">…</pre>
+<p data-i18n6="evidence">證據標示：observed 實測／satellite 衛星／model 模型／registry 登錄／statistics 統計／cannot_judge 無法判讀（不等於安全）。PMTiles 狀態見 <code>GET /api/evidence</code>；未整合者明示 cannot_judge，不假造。</p>
+<p data-i18n6="offline">離線：本機服務可離線啟動；CDN/圖磚/上游即時資料需連網，斷網時可能空白、缺漏或過期，不得視為即時或安全結論。無 service worker 離線快取（除非本套另有說明）。</p>
+<p><small data-i18n6="partial">六語為部分翻譯：僅本卡與主要文案，未譯內容維持繁體中文／英文並如實標示。</small></p>
+</section>
+<script>
+(function(){
+var T={
+"zh-TW":{title:"本機 AI 狀態 / Local AI Status",desc:"啟停僅切換本服務 AI 閘門，不啟停共用 Ollama；負載/溫度自動降載（≥85°C 降模型、≥90°C 延後推論且不升級雲端）；讀不到負載/溫度為 cannot_judge，不代表閒置或安全。AI 輸出需專家最終判斷。",evidence:"證據標示：observed 實測／satellite 衛星／model 模型／registry 登錄／statistics 統計／cannot_judge 無法判讀（不等於安全）。PMTiles 狀態見 GET /api/evidence；未整合者明示 cannot_judge，不假造。",offline:"離線：本機服務可離線啟動；CDN/圖磚/上游即時資料需連網，斷網時可能空白、缺漏或過期，不得視為即時或安全結論。",partial:"六語為部分翻譯：僅本卡與主要文案，未譯內容維持繁體中文／英文並如實標示。"},
+"en":{title:"Local AI Status",desc:"Start/stop toggles this service's AI gate only (shared Ollama untouched); load/temperature auto-downshift (>=85C smaller model, >=90C inference deferred, no cloud escalation); unreadable load/temperature is cannot_judge, never idle/safe. AI output needs expert final judgement.",evidence:"Evidence labels: observed / satellite / model / registry / statistics / cannot_judge (not safe). PMTiles status: GET /api/evidence; not integrated = cannot_judge, never fabricated.",offline:"Offline: the local service starts offline; CDN/tiles/upstream realtime data need connectivity and may be blank, missing or stale offline — never treat as live or safe.",partial:"Six languages are a partial translation: this card and main copy only; untranslated content stays in Traditional Chinese / English, labelled as such."},
+"ja":{title:"ローカル AI 状態",desc:"開始/停止は本サービスの AI ゲートのみ（共有 Ollama は不変）；負荷/温度で自動降載（85°C以上で小モデル、90°C以上で推論延期・クラウド昇格なし）；読取不可は cannot_judge（安全ではない）。",evidence:"証拠ラベル：observed/satellite/model/registry/statistics/cannot_judge。PMTiles 状態は GET /api/evidence、未統合は cannot_judge。",offline:"オフライン：ローカルサービスは起動可能。CDN/タイル/リアルタイムデータは接続必須で、欠落・古い可能性あり。",partial:"6言語は部分翻訳です。未翻訳部分は繁体字中国語/英語のまま明示します。"},
+"ko":{title:"로컬 AI 상태",desc:"시작/중지는 이 서비스의 AI 게이트만 전환(공유 Ollama 유지); 부하/온도 자동 하향(85°C 이상 작은 모델, 90°C 이상 추론 연기, 클라우드 승격 없음); 읽을 수 없으면 cannot_judge(안전 아님).",evidence:"증거 라벨: observed/satellite/model/registry/statistics/cannot_judge. PMTiles 상태는 GET /api/evidence, 미통합은 cannot_judge.",offline:"오프라인: 로컬 서비스는 시작 가능. CDN/타일/실시간 데이터는 연결 필요, 누락·오래됨 가능.",partial:"6개 언어는 부분 번역입니다. 미번역 내용은 번체 중국어/영어로 표시됩니다."},
+"fr":{title:"État de l'IA locale",desc:"Démarrer/arrêter ne bascule que la porte IA de ce service (Ollama partagé inchangé) ; charge/température : modèle réduit dès 85°C, inférence différée dès 90°C sans escalade cloud ; illisible = cannot_judge (pas sûr).",evidence:"Preuves : observed/satellite/model/registry/statistics/cannot_judge. PMTiles : GET /api/evidence ; non intégré = cannot_judge.",offline:"Hors ligne : le service local démarre ; CDN/tuiles/données temps réel exigent une connexion (vides, manquantes ou périmées possibles).",partial:"Six langues en traduction partielle ; le non-traduit reste en chinois traditionnel / anglais, indiqué comme tel."},
+"de":{title:"Lokaler KI-Status",desc:"Start/Stopp schaltet nur das KI-Gate dieses Dienstes (gemeinsames Ollama unverändert); Last/Temperatur: ab 85°C kleineres Modell, ab 90°C Inferenz aufgeschoben, keine Cloud-Eskalation; unlesbar = cannot_judge (nicht sicher).",evidence:"Belegklassen: observed/satellite/model/registry/statistics/cannot_judge. PMTiles: GET /api/evidence; nicht integriert = cannot_judge.",offline:"Offline: lokaler Dienst startet; CDN/Kacheln/Echtzeitdaten brauchen Verbindung (leer, fehlend oder veraltet möglich).",partial:"Sechs Sprachen sind eine Teilübersetzung; Unübersetztes bleibt Traditionelles Chinesisch / Englisch und ist gekennzeichnet."}};
+var out=document.getElementById('bcAiOut');
+function show(j){var l=j.load||{},p=j.auto_params||{};
+ out.textContent='AI: '+(j.ai_enabled?'啟動 enabled':'停止 stopped')+' · '+j.effective_state+
+ '\nOllama: '+(j.ollama_reachable?'reachable':'cannot_judge')+' · load tier: '+j.load_tier+
+ (l.status==='measured'?(' (load1='+l.load1+'/'+l.cpus+', temp='+(l.cpu_temp_c==null?'cannot_judge':l.cpu_temp_c+'°C')+'/90°C)'):' (cannot_judge)')+
+ '\nauto: model='+p.model+', concurrency='+p.max_concurrency+', timeout='+p.timeout_secs+'s, cloud='+(p.cloud_escalation_allowed?'allowed <0.80':'off');}
+function load(){fetch('/api/ai/status').then(function(r){return r.json();}).then(show).catch(function(){out.textContent='cannot_judge';});}
+function act(p){fetch(p,{method:'POST'}).then(function(r){return r.json();}).then(show).catch(function(){out.textContent='cannot_judge';});}
+document.getElementById('bcAiStart').addEventListener('click',function(){act('/api/ai/start');});
+document.getElementById('bcAiStop').addEventListener('click',function(){act('/api/ai/stop');});
+document.getElementById('bcAiRefresh').addEventListener('click',load);
+var sel=document.getElementById('bcLang');
+function apply(lang){var d=T[lang]||T['zh-TW'];
+ document.querySelectorAll('#batchc-card [data-i18n6]').forEach(function(el){var k=el.getAttribute('data-i18n6');if(d[k])el.textContent=d[k];});
+ sel.value=lang;try{localStorage.setItem('hhhuang-lang6',lang);}catch(e){}}
+sel.addEventListener('change',function(){apply(sel.value);});
+var init=null;try{init=localStorage.getItem('hhhuang-lang6');}catch(e){}
+if(!init){var q=new URLSearchParams(location.search).get('lang');if(q&&T[q])init=q;}
+apply(init&&T[init]?init:'zh-TW');load();
+/* theme toggle button (fixed, no layout change) */
+var btn=document.createElement('button');btn.id='themeToggle';btn.type='button';
+btn.setAttribute('aria-label','日間／夜間切換 Theme toggle');
+btn.style.cssText='position:fixed;right:14px;bottom:14px;z-index:9999;padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:600;box-shadow:var(--shadow,0 2px 8px rgba(0,0,0,.2))';
+function render(){var dark=document.documentElement.dataset.theme==='dark';
+ btn.textContent=dark?'☀ 日間 / Light':'☾ 夜間 / Dark';btn.setAttribute('aria-pressed',dark?'true':'false');}
+btn.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ document.documentElement.dataset.theme=n;try{localStorage.setItem('hhhuang-theme',n);}catch(e){}render();});
+document.body.appendChild(btn);render();
+})();
+</script>
+</body>
+</html>
