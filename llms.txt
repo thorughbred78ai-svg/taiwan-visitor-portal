@@ -3,3 +3,9 @@
 > day/night theme, six-language partial i18n, local-AI status card with
 > start/stop gate and 85C/90C guards, evidence labels (cannot_judge != safe),
 > spec-check CI. Canonical spec: taiwan-shared-crates/docs/UNIFIED-SPEC.md
+
+## Discovery
+- Architecture diagram: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/docs/architecture.png
+- Social preview: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/docs/social-preview.png
+- Documentation: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/tree/main/docs
+- Showcase: https://thorughbred78ai-svg.github.io/
