@@ -18,3 +18,8 @@ Method: `curl` timing of `GET /` x7 sequentially (median reported),
 release binary file size, `/proc/<pid>/status` VmRSS. Re-run locally
 before citing; numbers vary by machine and load. 實測日期與方法如上，
 本機暖機數字不代表網路或上游 API 延遲，未測項目標 cannot_judge。
+
+
+## hh-benchmark-v1 record
+
+Benchmark evidence above; real-world accuracy cannot_judge unless stated otherwise. Rerun on model changes.

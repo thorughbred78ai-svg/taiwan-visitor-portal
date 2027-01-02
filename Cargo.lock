@@ -126,6 +126,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "hh-service-core"
+version = "0.1.0"
+dependencies = [
+ "serde",
+]
+
+[[package]]
 name = "http"
 version = "1.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -446,10 +453,10 @@ name = "taiwan-visitor-portal"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "hh-service-core",
  "mimalloc",
  "serde",
  "serde_json",
- "service-core",
  "tokio",
 ]
 
