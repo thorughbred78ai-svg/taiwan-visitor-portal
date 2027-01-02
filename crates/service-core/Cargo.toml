@@ -3,7 +3,7 @@ name = "service-core"
 version = "1.0.0"
 edition = "2021"
 description = "Shared core for Taiwan Rust services: bind config, idle tracking, health payload, bilingual helpers"
-license = "MIT"
+license = "MIT OR Apache-2.0"
 repository = "https://github.com/thorughbred78ai-svg/taiwan-visitor-portal"
 
 [dependencies]

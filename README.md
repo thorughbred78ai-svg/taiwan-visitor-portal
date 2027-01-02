@@ -14,7 +14,7 @@ internet without a reverse proxy / access control. Docker 一鍵啟動如上；
 預設僅綁本機，對外暴露前請加存取控制。
 
 
-Creator: **HHHuang** · License: MIT · Port: `127.0.0.1:8939` · Version: 0.1.0
+Creator: **HHHuang** · License: MIT OR Apache-2.0 · Port: `127.0.0.1:8939` · Version: 0.1.0
 
 <!-- hh-flagship-demo-v1 -->
 > **Static hosted demo:** [https://thorughbred78ai-svg.github.io/flagship-demo.html#taiwan-visitor-portal](https://thorughbred78ai-svg.github.io/flagship-demo.html#taiwan-visitor-portal) — screenshot + synthetic sample output, no backend/live data. **Local trial:** `cargo run --release` → http://127.0.0.1:8939

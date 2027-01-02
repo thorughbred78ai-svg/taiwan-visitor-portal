@@ -3,7 +3,7 @@ message: "If you use this software, please cite it as below."
 title: "Taiwan Visitor Portal"
 authors:
   - name: "HHHuang"
-license: MIT
+license: "MIT OR Apache-2.0"
 repository-code: "https://github.com/thorughbred78ai-svg/taiwan-visitor-portal"
 abstract: "Rust travel hub for international visitors to Taiwan: transport, offline phrasebook, emergency card, payment guidance, weather and an OpenStreetMap visitor GIS map with official links."
 keywords:
