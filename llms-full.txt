@@ -1,0 +1,46 @@
+# Taiwan Visitor Portal — llms-full.txt
+
+Rust travel hub for international visitors to Taiwan: transport, offline phrasebook, emergency card, payment guidance, weather and an OpenStreetMap visitor GIS map with official links.
+
+Source note: compiled from README.md and docs/ in this repository; follow links for full text. Creator: HHHuang. License: MIT.
+
+## Install / run
+
+    git clone https://github.com/thorughbred78ai-svg/taiwan-visitor-portal && cd taiwan-visitor-portal
+    cargo run --release  # http://127.0.0.1:8939
+
+## Architecture
+
+- Diagram: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/docs/architecture.png
+- README: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/README.md
+
+## Use cases / When to use
+
+- Plan arrival, transport and payment basics for a Taiwan trip in one place.
+- Use offline phrases and an emergency card while travelling.
+- Find visitor services on a GIS map (police, sights, stations, rentals).
+
+Not for: Not an official tourism authority service; schedules, prices and rental availability must be confirmed with operators, and rate-limited data is cannot_judge.
+
+## Documentation index
+
+- docs/API.md: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/docs/API.md
+- docs/AUDIT.md: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/docs/AUDIT.md
+- docs/BENCHMARK.md: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/docs/BENCHMARK.md
+- docs/BUILD.md: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/docs/BUILD.md
+- docs/DEMO.md: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/docs/DEMO.md
+- docs/FLAGSHIP-PARITY.md: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/docs/FLAGSHIP-PARITY.md
+- docs/GIS-MAP.md: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/docs/GIS-MAP.md
+- docs/PERSONAL-DATA-PROTECTION.md: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/docs/PERSONAL-DATA-PROTECTION.md
+- docs/PRIVACY.md: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/docs/PRIVACY.md
+- docs/SBOM.md: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/docs/SBOM.md
+- docs/SPEC-COMPLIANCE.md: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/docs/SPEC-COMPLIANCE.md
+- docs/STRENGTHS.md: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/docs/STRENGTHS.md
+- docs/UI-THEME.md: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/docs/UI-THEME.md
+- docs/UNIFIED-SPEC.md: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/docs/UNIFIED-SPEC.md
+- docs/VISITOR-PORTAL.md: https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/docs/VISITOR-PORTAL.md
+
+## Limits
+
+Not an official tourism authority service; schedules, prices and rental availability must be confirmed with operators, and rate-limited data is cannot_judge.
+Missing or unavailable data is reported as cannot_judge — never as safe, good, or zero. AI output requires professional judgement.

@@ -11,6 +11,14 @@ Creator: **HHHuang** · License: MIT · Port: `127.0.0.1:8939` · Version: 0.1.0
 
 ![Screenshot](docs/screenshot.png)
 
+## Use cases / When to use
+
+- Plan arrival, transport and payment basics for a Taiwan trip in one place.
+- Use offline phrases and an emergency card while travelling.
+- Find visitor services on a GIS map (police, sights, stations, rentals).
+
+Not for: Not an official tourism authority service; schedules, prices and rental availability must be confirmed with operators, and rate-limited data is cannot_judge.
+
 ## Architecture
 
 ![Taiwan Visitor Portal architecture: international visitors use a Rust hub for transport, language, emergency, payment and weather with an offline phrasebook and an OpenStreetMap visitor GIS map, linking out to official or operator sites and direct emergency numbers.](docs/architecture.png)
