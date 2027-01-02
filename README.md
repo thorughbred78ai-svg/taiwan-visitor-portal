@@ -9,6 +9,24 @@ Creator: **HHHuang** · License: MIT · Port: `127.0.0.1:8939` · Version: 0.1.0
 
 ![Screenshot](docs/screenshot.png)
 
+## Architecture
+
+![Taiwan Visitor Portal architecture: international visitors use a Rust hub for transport, language, emergency, payment and weather with an offline phrasebook and an OpenStreetMap visitor GIS map, linking out to official or operator sites and direct emergency numbers.](docs/architecture.png)
+
+<details>
+<summary>Architecture diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart LR
+  VISITOR[International visitor] --> HUB[Rust axum hub]
+  HUB --> GIS[Visitor GIS map: OpenStreetMap ODbL]
+  HUB --> OFFICIAL[Official / operator links]
+  HUB --> EMERG[Emergency: 110 / 119 / 112]
+```
+
+</details>
+
+
 One switchable hub for international visitors to Taiwan: **transport,
 language, emergency, payment, arrival/connectivity, weather, explore** —
 official/operator links, offline phrasebook (zh/en/ja/ko), emergency card,
